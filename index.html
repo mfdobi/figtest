@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>App-Entwickler Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Lora:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#B91C1C", // A classic newspaper red
+                        "background-light": "#FDFBF7", // Off-white, paper-like
+                        "background-dark": "#1A1A1A", // Dark charcoal
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Lora", "serif"],
+                        mono: ["Courier New", "monospace"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .newspaper-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+        .span-12 { grid-column: span 12; }
+        .span-8 { grid-column: span 8; }
+        .span-7 { grid-column: span 7; }
+        .span-6 { grid-column: span 6; }
+        .span-5 { grid-column: span 5; }
+        .span-4 { grid-column: span 4; }
+        @media (max-width: 1024px) {
+            .lg-span-8, .lg-span-7, .lg-span-6, .lg-span-5, .lg-span-4 {
+                grid-column: span 12;
+            }
+        }.smartphone {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            margin: auto;
+            border: 16px black solid;
+            border-top-width: 60px;
+            border-bottom-width: 60px;
+            border-radius: 36px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+        }
+        .smartphone:before {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 5px;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            border-radius: 10px;
+        }
+        .smartphone .content {
+            width: 100%;
+            height: 100%;
+            background: white;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }.terminal {
+            background-color: #272822;
+            color: #F8F8F2;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 6px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+        }
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #555;
+            margin-bottom: 1rem;
+        }
+        .terminal-header .buttons {
+            display: flex;
+            margin-right: auto;
+        }
+        .terminal-header .button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .terminal-header .red { background-color: #ff5f56; }
+        .terminal-header .yellow { background-color: #ffbd2e; }
+        .terminal-header .green { background-color: #27c93f; }
+        .terminal-header .title {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+        .terminal-line {
+            display: flex;
+            align-items: center;
+            white-space: pre-wrap;
+            margin-bottom: 0.5rem;
+        }
+        .terminal-prompt {
+            color: #A6E22E;
+            margin-right: 0.5rem;
+        }
+        .cursor {
+            display: inline-block;
+            background-color: #F8F8F2;
+            width: 8px;
+            height: 1.2em;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { background-color: transparent }
+            50% { background-color: #F8F8F2; }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body text-black dark:text-gray-300">
+<div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+<header class="border-b-4 border-black dark:border-gray-600 pb-4 mb-8">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display text-5xl md:text-7xl font-bold text-black dark:text-white">The App Developer's Post</h1>
+</div>
+<div class="text-right text-sm text-gray-700 dark:text-gray-400">
+<p>Ausgabe Nr. 23</p>
+<p>Mittwoch, 23. Oktober 2024</p>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 border-t border-b border-gray-400 dark:border-gray-700 py-1">
+<nav class="flex space-x-6">
+<a class="font-bold text-sm text-primary dark:text-primary underline" href="#">Home</a>
+<a class="font-bold text-sm hover:text-primary dark:hover:text-primary" href="#">Showcase</a>
+<a class="font-bold text-sm hover:text-primary dark:hover:text-primary" href="#">Über Mich</a>
+<a class="font-bold text-sm hover:text-primary dark:hover:text-primary" href="#">Kontakt</a>
+</nav>
+<div class="text-sm">Wetter: 14°C, Sonnig</div>
+</div>
+</header>
+<main class="newspaper-grid">
+<article class="lg-span-7 span-7 flex flex-col justify-center">
+<h2 class="font-display text-4xl font-bold mb-2 text-black dark:text-white">Willkommen im Entwickler-Hauptquartier</h2>
+<p class="text-lg text-gray-700 dark:text-gray-400 mb-4 leading-relaxed">
+                Ich bin ein leidenschaftlicher App-Entwickler, der elegante Lösungen für komplexe Probleme schafft. Meine Arbeit ist meine Visitenkarte – eine Mischung aus modernster Technologie, intuitivem Design und einer Prise Zeitungscharm. Sehen Sie sich um und entdecken Sie, was möglich ist.
+            </p>
+<div class="terminal">
+<div class="terminal-header">
+<div class="buttons">
+<div class="button red"></div>
+<div class="button yellow"></div>
+<div class="button green"></div>
+</div>
+<div class="title">bash -- ~portfolio</div>
+</div>
+<div class="terminal-body">
+<div class="terminal-line">
+<span class="terminal-prompt">~&gt;</span>
+<span>./start-project.sh "Neue App Idee"</span>
+</div>
+<div class="terminal-line">
+<span class="terminal-prompt">~&gt;</span>
+<span>git commit -m "Initial commit: Das nächste große Ding"</span>
+</div>
+<div class="terminal-line">
+<span class="terminal-prompt">~&gt;</span>
+<span>echo "Kaffee kochen &amp;&amp; Code schreiben"</span>
+</div>
+<div class="terminal-line">
+<span class="terminal-prompt">~&gt;</span>
+<span>npm run deploy -- --magic<span class="cursor"></span></span>
+</div>
+</div>
+</div>
+</article>
+<aside class="lg-span-5 span-5 flex items-center justify-center">
+<div class="smartphone">
+<div class="content p-4 space-y-4">
+<div class="bg-gray-100 p-3 rounded-lg shadow">
+<h3 class="font-bold text-black">Projekt "Abode"</h3>
+<p class="text-sm text-gray-700">Wisch-basierte Immobiliensuche. Ein Swipe nach rechts speichert das Objekt.</p>
+</div>
+<div class="flex justify-end">
+<div class="bg-primary p-3 rounded-lg shadow max-w-xs">
+<p class="text-sm text-white">Das ist eine geniale Idee! Wann kann ich die App herunterladen?</p>
+</div>
+</div>
+<div class="bg-gray-100 p-3 rounded-lg shadow">
+<h3 class="font-bold text-black">Ticketsystem</h3>
+<p class="text-sm text-gray-700">QR-Code Scanner für den Abiball. Hat super funktioniert!</p>
+</div>
+<div class="bg-gray-100 p-3 rounded-lg shadow flex items-center space-x-2">
+<span class="material-icons text-primary">downloading</span>
+<div class="w-full bg-gray-300 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<section class="span-12 border-t-2 border-black dark:border-gray-600 mt-8 pt-6">
+<h2 class="font-display text-3xl font-bold mb-4 text-black dark:text-white">Aus dem Redaktionsraum</h2>
+<div class="newspaper-grid">
+<div class="lg-span-4 span-4">
+<h3 class="font-display text-xl font-bold mb-2">Technologie-Fokus</h3>
+<p class="text-sm text-gray-700 dark:text-gray-400">
+                        Ich setze auf einen modernen Tech-Stack mit Swift für iOS, Kotlin für Android und React Native für plattformübergreifende Projekte. Im Backend vertraue ich auf Firebase und Node.js.
+                    </p>
+</div>
+<div class="lg-span-4 span-4">
+<h3 class="font-display text-xl font-bold mb-2">Design-Philosophie</h3>
+<p class="text-sm text-gray-700 dark:text-gray-400">
+                        Gutes Design ist unsichtbar. Ich strebe nach klaren, benutzerfreundlichen Interfaces, die eine intuitive Bedienung ermöglichen und gleichzeitig ästhetisch ansprechend sind.
+                    </p>
+</div>
+<div class="lg-span-4 span-4">
+<h3 class="font-display text-xl font-bold mb-2">Nächste Schlagzeile</h3>
+<p class="text-sm text-gray-700 dark:text-gray-400">
+                        Das nächste große Projekt ist bereits in Planung: eine App zur Gamifizierung alltäglicher Aufgaben. Bleiben Sie dran für die Enthüllung in einer der nächsten Ausgaben!
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t-4 border-black dark:border-gray-600 mt-12 pt-4 text-center text-xs text-gray-600 dark:text-gray-500">
+<p>© 2024 App-Entwickler Portfolio. Alle Rechte vorbehalten.</p>
+<p>Ein Design inspiriert von klassischen Zeitungen, umgesetzt mit modernen Web-Technologien.</p>
+</footer>
+</div>
+
+</body></html>
